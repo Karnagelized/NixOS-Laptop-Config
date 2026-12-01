@@ -1,11 +1,26 @@
 { pkgs, ... }:
 {
   # Включение печати через CUPS
-  services.printing = {
-    enable = true;
-    drivers = [
-      pkgs.brgenml1cupswrapper
-      pkgs.brgenml1lpr
+  services.printing.enable = true;
+
+  # DCP-9020CDW нативно поддерживает цветную печать по IPP Everywhere/AirPrint.
+  # Очередь задаётся декларативно и получает формат, цвет и аппаратные поля
+  # непосредственно от принтера без устаревшего PPD-фильтра.
+  hardware.printers = {
+    ensureDefaultPrinter = "DCP-9020CDW";
+    ensurePrinters = [
+      {
+        name = "DCP-9020CDW";
+        description = "Brother DCP-9020CDW";
+        deviceUri = "ipp://192.168.0.247/ipp/print";
+        model = "everywhere";
+        ppdOptions = {
+          ColorModel = "RGB";
+          cupsPrintQuality = "High";
+          print-color-mode-default = "color";
+          print-quality-default = "5";
+        };
+      }
     ];
   };
 
