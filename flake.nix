@@ -19,11 +19,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Декларативное управление Flatpak приложениями
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
+
     # Смарт очистка билдов системы
     nix-gc-env.url = "github:Julow/nix-gc-env";
 	};
 
-	outputs = { nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, nix-gc-env, happ-nix, ... }:
+	outputs = { nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, nix-flatpak, nix-gc-env, happ-nix, ... }:
     let
       system = "x86_64-linux";
     in {
@@ -48,6 +51,8 @@
           ./hosts/root/default.nix
 
           happ-nix.nixosModules.default
+
+          nix-flatpak.nixosModules.nix-flatpak
 
           home-manager.nixosModules.home-manager {
             home-manager.useGlobalPkgs = true;
