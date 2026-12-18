@@ -35,4 +35,9 @@ in {
 
   # Слияние всех библиотек в одно окружение
   programs.nix-ld.libraries = nixLibs;
+
+  # Решение проблемы ошибки ImportError: libstdc++.so.6 для python пакетов
+  environment.sessionVariables.LD_LIBRARY_PATH = [
+    "${pkgs.stdenv.cc.cc.lib}/lib"
+  ];
 }
