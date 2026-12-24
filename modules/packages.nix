@@ -71,6 +71,7 @@ let
   # Пакеты программ (Нестабильная ветка)
   unstablePackages = with pkgs-unstable; [
   	postman
+  	codex
   ];
 
   # Пакеты для работы с БД
@@ -93,7 +94,6 @@ let
     (btop.override { cudaSupport = true; })
     # Статистика по USB устройствам
     usbutils
-    codex
   	docker
     # UI для докера
     lazydocker
